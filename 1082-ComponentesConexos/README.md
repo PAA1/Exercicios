@@ -19,13 +19,13 @@ Vértices isolados não precisam de tratamento especial: a DFS começa neles e n
 Primeira tentativa sem ordenar: imprimi os vértices na ordem em que a DFS os visitava. Passou no primeiro exemplo, mas deu Wrong Answer no segundo, porque o componente d,e,f saía em outra ordem (a DFS passava por e antes de d). Resolvi ordenando cada componente antes de imprimir.
 Linha em branco no final: no começo eu só imprimia a linha em branco entre os casos, e não depois do último. Deu Presentation Error. O enunciado pede a linha em branco após todos os casos, inclusive o último.
 Leitura com input(): cheguei a ler linha por linha, mas ficou frágil com espaços extras. Trocar por sys.stdin.read().split() deixou a leitura mais simples e segura.
-📊 Análise de Complexidade
-Tempo
 
+📊 Análise de Complexidade
+
+Tempo:
 Por caso de teste, cada vértice é visitado uma vez (o vetor visited garante isso) e cada aresta é olhada duas vezes, uma de cada ponta, então a DFS custa O(V + E). A ordenação dos componentes soma no máximo O(V log V). No total, O(V + E + V log V) por caso. Como V ≤ 26, na prática o custo é pequeno, e o tempo total cresce linearmente com o número de casos N.
 
-Espaço
-
+Espaço:
 A lista de adjacência usa O(V + E), e o vetor de visitados e a pilha usam O(V). Total: O(V + E) por caso.
 
 🔍 Corretude
@@ -34,6 +34,7 @@ A DFS só anda por arestas, então só inclui vértices que realmente têm camin
 O laço externo passa por todos os vértices e só abre uma busca em quem ainda não foi visitado. Por isso todo vértice cai em algum componente e nenhum cai em dois.
 O vértice s que inicia cada busca é o menor ainda não visitado, então é o menor do seu componente. Isso garante a ordem entre as linhas. A ordenação interna garante a ordem dentro de cada linha.
 Arestas repetidas ou laços (a a) não atrapalham, já que visited impede revisitar. Com E = 0, saem V componentes de um vértice cada.
+
 🚀 O Que Poderia ser Melhorado
 Union-Find: daria o mesmo resultado sem precisar da lista de adjacência. Agrupando os vértices pela raiz, varrendo de a a z, cada grupo já sairia ordenado e dispensaria o sort.
 Organização do código: separar leitura, busca de componentes e formatação da saída em funções deixaria o código mais fácil de testar.
