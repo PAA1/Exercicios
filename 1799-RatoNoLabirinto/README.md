@@ -34,8 +34,8 @@ A lista de adjacência ocupa O(P + L), e os dicionários de distância e a fila 
 
 🔍 Corretude
 A BFS em grafo não ponderado devolve a menor distância em número de arestas, porque explora os vértices em ordem crescente de distância.
-Qualquer trajeto válido do rato é a concatenação de um caminho Entrada → * e de um caminho * → Saida. O custo total é a soma dos custos, e as duas partes não interferem uma na outra.
-Logo, o mínimo da soma é a soma dos mínimos: o menor Entrada → * mais o menor * → Saida.
+Qualquer trajeto válido do rato é a concatenação de um caminho Entrada -> * e de um caminho * -> Saida. O custo total é a soma dos custos, e as duas partes não interferem uma na outra.
+Logo, o mínimo da soma é a soma dos mínimos: o menor Entrada -> * mais o menor * -> Saida.
 A contagem em arestas equivale à contagem de pontos visitados sem a Entrada, que é o que os exemplos mostram.
 Pontos repetidos entre as duas partes entram duas vezes, como o enunciado pede.
 
@@ -43,4 +43,4 @@ Pontos repetidos entre as duas partes entram duas vezes, como o enunciado pede.
 Uma BFS só: como o grafo é não direcionado, a distância de * até Saida é igual à de Saida até *. Dá para fazer uma única BFS a partir de * e somar dist[Entrada] + dist[Saida], reduzindo o trabalho pela metade.
 Caminho inexistente: o enunciado não trata o caso em que * ou Saida não são alcançáveis. O código assume que sempre são, e um KeyError aconteceria caso contrário. Em um contexto real, valeria tratar isso.
 Organização do código: separar leitura, BFS e saída em funções deixaria o programa mais fácil de testar.
-Complexidade: não dá para melhorar assintoticamente, já que só ler a entrada já custa Θ(L).
+Complexidade: não dá para melhorar assintoticamente, já que só ler a entrada já custa O(L).
